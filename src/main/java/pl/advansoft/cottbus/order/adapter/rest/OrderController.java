@@ -7,6 +7,7 @@ import pl.advansoft.cottbus.order.adapter.rest.dto.CreateOrderRequest;
 import pl.advansoft.cottbus.order.adapter.rest.dto.CreateOrderResponse;
 import pl.advansoft.cottbus.order.adapter.rest.dto.GetOrderDetailsResponse;
 import pl.advansoft.cottbus.order.bl.OrderBusinessLogicService;
+import pl.advansoft.cottbus.order.bl.command.dto.CreateOrderCommand;
 
 import java.util.UUID;
 
@@ -15,9 +16,12 @@ import java.util.UUID;
 class OrderController {
 
     private final OrderBusinessLogicService orderBusinessLogicService;
+    private final OrderCommandRestMapper orderCommandRestMapper;
 
-    public OrderController(OrderBusinessLogicService orderBusinessLogicService) {
+    public OrderController(OrderBusinessLogicService orderBusinessLogicService,
+                           OrderCommandRestMapper orderCommandRestMapper) {
         this.orderBusinessLogicService = orderBusinessLogicService;
+        this.orderCommandRestMapper = orderCommandRestMapper;
     }
 
     @GetMapping("/{orderId}")
@@ -28,6 +32,7 @@ class OrderController {
 
     @PostMapping
     public ResponseEntity<CreateOrderResponse> createOrder(@RequestBody @Valid CreateOrderRequest createOrderRequest) {
-        return ResponseEntity.ok(orderBusinessLogicService.create(createOrderRequest));
+        CreateOrderCommand createOrderCommand = orderCommandRestMapper.createOrderRequestToCreateOrderCommand(createOrderRequest);
+        return ResponseEntity.ok(orderBusinessLogicService.create(createOrderCommand));
     }
 }
