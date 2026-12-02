@@ -8,6 +8,7 @@ import pl.advansoft.cottbus.order.adapter.rest.dto.CreateOrderResponse;
 import pl.advansoft.cottbus.order.adapter.rest.dto.GetOrderDetailsResponse;
 import pl.advansoft.cottbus.order.bl.OrderBusinessLogicService;
 import pl.advansoft.cottbus.order.bl.command.dto.CreateOrderCommand;
+import pl.advansoft.cottbus.order.bl.query.OrderProjection;
 
 import java.util.UUID;
 
@@ -17,16 +18,20 @@ class OrderController {
 
     private final OrderBusinessLogicService orderBusinessLogicService;
     private final OrderCommandRestMapper orderCommandRestMapper;
+    private final OrderQueryRestMapper orderQueryRestMapper;
 
-    public OrderController(OrderBusinessLogicService orderBusinessLogicService,
-                           OrderCommandRestMapper orderCommandRestMapper) {
+    public OrderController(final OrderBusinessLogicService orderBusinessLogicService,
+                           final OrderCommandRestMapper orderCommandRestMapper,
+                           final OrderQueryRestMapper orderQueryRestMapper) {
         this.orderBusinessLogicService = orderBusinessLogicService;
         this.orderCommandRestMapper = orderCommandRestMapper;
+        this.orderQueryRestMapper = orderQueryRestMapper;
     }
 
     @GetMapping("/{orderId}")
     public ResponseEntity<GetOrderDetailsResponse> getOrderDetails(@PathVariable UUID orderId) {
-        GetOrderDetailsResponse getOrderDetailsResponse = orderBusinessLogicService.get(orderId);
+        OrderProjection orderProjection = orderBusinessLogicService.get(orderId);
+        GetOrderDetailsResponse getOrderDetailsResponse = orderQueryRestMapper.orderProjectionToGetOrderDetailsResponse(orderProjection);
         return ResponseEntity.ok(getOrderDetailsResponse);
     }
 

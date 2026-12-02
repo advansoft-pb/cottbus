@@ -5,6 +5,7 @@ import pl.advansoft.cottbus.order.adapter.repository.OrderRepository;
 import pl.advansoft.cottbus.order.adapter.rest.dto.CreateOrderResponse;
 import pl.advansoft.cottbus.order.adapter.rest.dto.GetOrderDetailsResponse;
 import pl.advansoft.cottbus.order.bl.command.dto.CreateOrderCommand;
+import pl.advansoft.cottbus.order.bl.query.OrderProjection;
 import pl.advansoft.cottbus.order.entity.OrderEntity;
 
 import java.util.UUID;
@@ -18,9 +19,9 @@ public class OrderBusinessLogicService {
         this.orderRepository = orderRepository;
     }
 
-    public GetOrderDetailsResponse get(UUID orderId) {
+    public OrderProjection get(UUID orderId) {
         OrderEntity orderEntity = orderRepository.findById(orderId).orElse(new OrderEntity());
-        return new GetOrderDetailsResponse(orderEntity.getId(), orderEntity.getText());
+        return new OrderProjection(orderEntity.getId(), orderEntity.getText());
     }
 
     public CreateOrderResponse create(CreateOrderCommand createOrderCommand) {
