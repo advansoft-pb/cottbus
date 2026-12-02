@@ -4,6 +4,7 @@ import org.springframework.stereotype.Service;
 import pl.advansoft.cottbus.order.adapter.repository.OrderRepository;
 import pl.advansoft.cottbus.order.adapter.rest.dto.CreateOrderResponse;
 import pl.advansoft.cottbus.order.bl.command.dto.CreateOrderCommand;
+import pl.advansoft.cottbus.order.bl.query.GetOrderQueryHandler;
 import pl.advansoft.cottbus.order.bl.query.OrderProjection;
 import pl.advansoft.cottbus.order.entity.OrderEntity;
 
@@ -13,18 +14,16 @@ import java.util.UUID;
 public class OrderBusinessLogicService {
 
     private final OrderRepository orderRepository;
+    private final GetOrderQueryHandler getOrderQueryHandler;
 
-    public OrderBusinessLogicService(OrderRepository orderRepository) {
+    public OrderBusinessLogicService(OrderRepository orderRepository,
+                                     GetOrderQueryHandler getOrderQueryHandler) {
         this.orderRepository = orderRepository;
+        this.getOrderQueryHandler = getOrderQueryHandler;
     }
 
     public OrderProjection get(UUID orderId) {
-        OrderEntity orderEntity = orderRepository.findById(orderId).orElse(OrderEntity.builder().build());
-        return OrderProjection
-                .builder()
-                .id(orderEntity.getId())
-                .text(orderEntity.getText())
-                .build();
+        return getOrderQueryHandler.getOrderById(orderId);
     }
 
     public CreateOrderResponse create(CreateOrderCommand createOrderCommand) {
