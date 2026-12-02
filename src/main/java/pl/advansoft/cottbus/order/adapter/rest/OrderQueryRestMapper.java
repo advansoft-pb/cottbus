@@ -8,6 +8,10 @@ import pl.advansoft.cottbus.order.bl.query.OrderProjection;
 public class OrderQueryRestMapper {
 
     public GetOrderDetailsResponse orderProjectionToGetOrderDetailsResponse(OrderProjection orderProjection) {
-        return new GetOrderDetailsResponse(orderProjection.id(), orderProjection.text());
+        return GetOrderDetailsResponse
+                .builder()
+                .id(orderProjection.id())
+                .text(orderProjection.text())
+                .build();
     }
 }

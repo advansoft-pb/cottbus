@@ -8,6 +8,9 @@ import pl.advansoft.cottbus.order.bl.command.dto.CreateOrderCommand;
 public class OrderCommandRestMapper {
 
     public CreateOrderCommand createOrderRequestToCreateOrderCommand(CreateOrderRequest createOrderRequest) {
-        return new CreateOrderCommand(createOrderRequest.text());
+        return CreateOrderCommand
+                .builder()
+                .text(createOrderRequest.text())
+                .build();
     }
 }
