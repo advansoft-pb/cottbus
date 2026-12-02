@@ -1,4 +1,4 @@
-package pl.advansoft.cottbus.order.bl.service;
+package pl.advansoft.cottbus.order.bl;
 
 import org.springframework.stereotype.Service;
 import pl.advansoft.cottbus.order.adapter.repository.OrderRepository;
@@ -10,11 +10,11 @@ import pl.advansoft.cottbus.order.entity.OrderEntity;
 import java.util.UUID;
 
 @Service
-public class OrderService {
+public class OrderBusinessLogicService {
 
     private final OrderRepository orderRepository;
 
-    public OrderService(OrderRepository orderRepository) {
+    public OrderBusinessLogicService(OrderRepository orderRepository) {
         this.orderRepository = orderRepository;
     }
 
