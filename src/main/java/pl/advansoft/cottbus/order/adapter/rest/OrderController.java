@@ -5,6 +5,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import pl.advansoft.cottbus.order.adapter.rest.dto.CreateOrderRequest;
 import pl.advansoft.cottbus.order.adapter.rest.dto.CreateOrderResponse;
+import pl.advansoft.cottbus.order.adapter.rest.dto.GetOrderDetailsResponse;
 import pl.advansoft.cottbus.order.bl.service.OrderService;
 import pl.advansoft.cottbus.order.entity.OrderEntity;
 
@@ -20,14 +21,14 @@ class OrderController {
         this.orderService = orderService;
     }
 
+    @GetMapping("/{orderId}")
+    public ResponseEntity<GetOrderDetailsResponse> getOrderDetails(@PathVariable UUID orderId) {
+        GetOrderDetailsResponse getOrderDetailsResponse = orderService.get(orderId);
+        return ResponseEntity.ok(getOrderDetailsResponse);
+    }
+
     @PostMapping
     public ResponseEntity<CreateOrderResponse> createOrder(@RequestBody @Valid CreateOrderRequest createOrderRequest) {
         return ResponseEntity.ok(orderService.create(createOrderRequest));
-    }
-
-    @GetMapping("/{orderId}")
-    public ResponseEntity<OrderEntity> getOrderDetails(@PathVariable UUID orderId) {
-        OrderEntity orderEntity = orderService.get(orderId);
-        return ResponseEntity.ok().body(orderEntity);
     }
 }

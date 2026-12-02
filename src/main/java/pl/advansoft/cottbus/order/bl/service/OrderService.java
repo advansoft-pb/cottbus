@@ -4,6 +4,7 @@ import org.springframework.stereotype.Service;
 import pl.advansoft.cottbus.order.adapter.repository.OrderRepository;
 import pl.advansoft.cottbus.order.adapter.rest.dto.CreateOrderRequest;
 import pl.advansoft.cottbus.order.adapter.rest.dto.CreateOrderResponse;
+import pl.advansoft.cottbus.order.adapter.rest.dto.GetOrderDetailsResponse;
 import pl.advansoft.cottbus.order.entity.OrderEntity;
 
 import java.util.UUID;
@@ -25,7 +26,8 @@ public class OrderService {
         return new CreateOrderResponse(orderEntity.getId());
     }
 
-    public OrderEntity get(UUID orderId) {
-        return orderRepository.findById(orderId).orElse(new OrderEntity());
+    public GetOrderDetailsResponse get(UUID orderId) {
+        OrderEntity orderEntity = orderRepository.findById(orderId).orElse(new OrderEntity());
+        return new GetOrderDetailsResponse(orderEntity.getId(), orderEntity.getText());
     }
 }
