@@ -3,6 +3,7 @@ package pl.advansoft.cottbus.order.bl.service;
 import org.springframework.stereotype.Service;
 import pl.advansoft.cottbus.order.adapter.repository.OrderRepository;
 import pl.advansoft.cottbus.order.adapter.rest.dto.CreateOrderRequest;
+import pl.advansoft.cottbus.order.adapter.rest.dto.CreateOrderResponse;
 import pl.advansoft.cottbus.order.entity.OrderEntity;
 
 import java.util.UUID;
@@ -16,12 +17,12 @@ public class OrderService {
         this.orderRepository = orderRepository;
     }
 
-    public UUID create(CreateOrderRequest createOrderRequest) {
+    public CreateOrderResponse create(CreateOrderRequest createOrderRequest) {
         OrderEntity orderEntity = new OrderEntity();
         orderEntity.setId(UUID.randomUUID());
         orderEntity.setText(createOrderRequest.text());
         orderRepository.save(orderEntity);
-        return orderEntity.getId();
+        return new CreateOrderResponse(orderEntity.getId());
     }
 
     public OrderEntity get(UUID orderId) {
