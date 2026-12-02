@@ -3,6 +3,7 @@ package pl.advansoft.cottbus.order.adapter.rest;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import pl.advansoft.cottbus.order.adapter.rest.dto.CreateOrderRequest;
 import pl.advansoft.cottbus.order.bl.service.OrderService;
 import pl.advansoft.cottbus.order.entity.OrderEntity;
 
@@ -19,8 +20,8 @@ class OrderController {
     }
 
     @PostMapping
-    public ResponseEntity<UUID> createOrder(@RequestBody @Valid OrderEntity orderEntity) {
-        UUID id = orderService.create(orderEntity);
+    public ResponseEntity<UUID> createOrder(@RequestBody @Valid CreateOrderRequest createOrderRequest) {
+        UUID id = orderService.create(createOrderRequest);
         return ResponseEntity.ok().body(id);
     }
 
