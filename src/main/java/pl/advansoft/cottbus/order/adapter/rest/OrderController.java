@@ -38,6 +38,7 @@ class OrderController {
     @PostMapping
     public ResponseEntity<CreateOrderResponse> createOrder(@RequestBody @Valid CreateOrderRequest createOrderRequest) {
         CreateOrderCommand createOrderCommand = orderCommandRestMapper.createOrderRequestToCreateOrderCommand(createOrderRequest);
-        return ResponseEntity.ok(orderBusinessLogicService.create(createOrderCommand));
+        CreateOrderResponse createOrderResponse = new CreateOrderResponse(orderBusinessLogicService.create(createOrderCommand).id());
+        return ResponseEntity.ok(createOrderResponse);
     }
 }

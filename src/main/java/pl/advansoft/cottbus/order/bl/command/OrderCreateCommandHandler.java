@@ -3,8 +3,8 @@ package pl.advansoft.cottbus.order.bl.command;
 
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
+import pl.advansoft.cottbus.common.domain.OrderId;
 import pl.advansoft.cottbus.order.adapter.repository.OrderRepository;
-import pl.advansoft.cottbus.order.adapter.rest.dto.CreateOrderResponse;
 import pl.advansoft.cottbus.order.bl.command.dto.CreateOrderCommand;
 import pl.advansoft.cottbus.order.entity.OrderEntity;
 
@@ -20,13 +20,13 @@ public class OrderCreateCommandHandler {
     }
 
     @Transactional
-    public CreateOrderResponse createOrder(CreateOrderCommand createOrderCommand) {
+    public OrderId createOrder(CreateOrderCommand createOrderCommand) {
         OrderEntity orderEntity = OrderEntity
                 .builder()
                 .id(UUID.randomUUID())
                 .text(createOrderCommand.text())
                 .build();
         orderRepository.save(orderEntity);
-        return new CreateOrderResponse(orderEntity.getId());
+        return new OrderId(orderEntity.getId());
     }
 }

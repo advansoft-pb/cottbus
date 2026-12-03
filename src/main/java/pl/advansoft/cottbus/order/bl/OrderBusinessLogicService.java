@@ -1,7 +1,7 @@
 package pl.advansoft.cottbus.order.bl;
 
 import org.springframework.stereotype.Service;
-import pl.advansoft.cottbus.order.adapter.rest.dto.CreateOrderResponse;
+import pl.advansoft.cottbus.common.domain.OrderId;
 import pl.advansoft.cottbus.order.bl.command.OrderCreateCommandHandler;
 import pl.advansoft.cottbus.order.bl.command.dto.CreateOrderCommand;
 import pl.advansoft.cottbus.order.bl.query.GetOrderQueryHandler;
@@ -24,7 +24,7 @@ public class OrderBusinessLogicService {
         return getOrderQueryHandler.getOrderById(orderId);
     }
 
-    public CreateOrderResponse create(CreateOrderCommand createOrderCommand) {
+    public OrderId create(CreateOrderCommand createOrderCommand) {
         return orderCreateCommandHandler.createOrder(createOrderCommand);
     }
 }
