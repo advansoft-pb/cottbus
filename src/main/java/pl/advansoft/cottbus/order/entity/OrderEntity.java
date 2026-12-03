@@ -13,7 +13,7 @@ import java.time.Instant;
 import java.util.UUID;
 
 @Entity
-@Table(name = "orderen")
+@Table(name = "order_entity")
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
