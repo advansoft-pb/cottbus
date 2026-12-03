@@ -8,6 +8,5 @@ import java.util.UUID;
 public record CreateOrderRequest(
         @NotNull UUID customerId,
         @NotNull UUID restaurantId,
-        @NotNull BigDecimal price,
-        @NotNull String text) {
+        @NotNull BigDecimal price) {
 }

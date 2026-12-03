@@ -43,6 +43,4 @@ public class OrderEntity {
     private Instant creationDate;
 
     private String failureMessages;
-
-    private String text;
 }

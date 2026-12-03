@@ -14,7 +14,6 @@ public record GetOrderDetailsResponse(
         UUID restaurantId,
         BigDecimal price,
         OrderStatus status,
-        List<String> failureMessages,
-        String text
+        List<String> failureMessages
 ) {
 }

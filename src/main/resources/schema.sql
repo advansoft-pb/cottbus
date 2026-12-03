@@ -7,6 +7,5 @@ CREATE TABLE IF NOT EXISTS order_entity
     status           SMALLINT       NOT NULL,
     creation_date    TIMESTAMP      NOT NULL,
     failure_messages VARCHAR(255),
-    text             VARCHAR(255),
     CONSTRAINT order_entity_pkey PRIMARY KEY (id)
 );

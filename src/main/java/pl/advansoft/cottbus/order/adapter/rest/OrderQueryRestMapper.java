@@ -16,7 +16,6 @@ public class OrderQueryRestMapper {
                 .price(orderProjection.price())
                 .status(orderProjection.status())
                 .failureMessages(orderProjection.failureMessages())
-                .text(orderProjection.text())
                 .build();
     }
 }

@@ -16,7 +16,6 @@ public record OrderProjection(
         BigDecimal price,
         OrderStatus status,
         Instant creationDate,
-        List<String> failureMessages,
-        String text
+        List<String> failureMessages
 ) {
 }

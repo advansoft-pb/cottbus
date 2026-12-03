@@ -15,7 +15,6 @@ public class OrderCommandMapper {
                 .customerId(new CustomerId(createOrderCommand.customerId()))
                 .restaurantId(new RestaurantId(createOrderCommand.restaurantId()))
                 .price(new Money(createOrderCommand.price()))
-                .text(createOrderCommand.text())
                 .build();
     }
 }

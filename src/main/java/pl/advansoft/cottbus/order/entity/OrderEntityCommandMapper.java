@@ -17,7 +17,6 @@ public class OrderEntityCommandMapper {
                 .creationDate(order.getCreationDate())
                 .failureMessages(order.getFailureMessages() == null ? null :
                         String.join(OrderEntity.FAILURE_MESSAGE_DELIMITER, order.getFailureMessages()))
-                .text(order.getText())
                 .build();
     }
 }

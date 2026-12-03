@@ -13,7 +13,6 @@ public class OrderCommandRestMapper {
                 .customerId(createOrderRequest.customerId())
                 .restaurantId(createOrderRequest.restaurantId())
                 .price(createOrderRequest.price())
-                .text(createOrderRequest.text())
                 .build();
     }
 }

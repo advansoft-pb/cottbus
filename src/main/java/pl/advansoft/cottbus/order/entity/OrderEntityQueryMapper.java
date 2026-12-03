@@ -19,7 +19,6 @@ public class OrderEntityQueryMapper {
                 .creationDate(orderEntity.getCreationDate())
                 .failureMessages(orderEntity.getFailureMessages() == null || orderEntity.getFailureMessages().isEmpty() ? null :
                         new ArrayList<>(Arrays.asList(orderEntity.getFailureMessages().split(OrderEntity.FAILURE_MESSAGE_DELIMITER))))
-                .text(orderEntity.getText())
                 .build();
     }
 }
