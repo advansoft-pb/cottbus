@@ -1,8 +1,6 @@
 package pl.advansoft.cottbus.order.adapter.repository;
 
-import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
-import pl.advansoft.cottbus.common.domain.OrderId;
 import pl.advansoft.cottbus.order.bl.query.OrderProjection;
 import pl.advansoft.cottbus.order.domain.core.Order;
 import pl.advansoft.cottbus.order.entity.OrderEntity;
@@ -36,8 +34,4 @@ public class OrderRepository {
         OrderEntity orderEntity = orderEntityCommandMapper.orderToOrderEntity(order);
         orderCrudRepository.save(orderEntity);
     }
-}
-
-@Repository
-interface OrderCrudRepository extends CrudRepository<OrderEntity, UUID> {
 }
