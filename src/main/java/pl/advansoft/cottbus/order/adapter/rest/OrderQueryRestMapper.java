@@ -10,9 +10,13 @@ public class OrderQueryRestMapper {
     public GetOrderDetailsResponse orderProjectionToGetOrderDetailsResponse(OrderProjection orderProjection) {
         return GetOrderDetailsResponse
                 .builder()
-                .id(orderProjection.id())
-                .text(orderProjection.text())
+                .orderId(orderProjection.id())
+                .customerId(orderProjection.customerId())
+                .restaurantId(orderProjection.restaurantId())
+                .price(orderProjection.price())
                 .status(orderProjection.status())
+                .failureMessages(orderProjection.failureMessages())
+                .text(orderProjection.text())
                 .build();
     }
 }

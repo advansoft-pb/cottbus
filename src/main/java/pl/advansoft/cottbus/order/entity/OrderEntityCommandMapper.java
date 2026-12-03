@@ -10,9 +10,14 @@ public class OrderEntityCommandMapper {
         return OrderEntity
                 .builder()
                 .id(order.getId().id())
-                .text(order.getText())
+                .customerId(order.getCustomerId().id())
+                .restaurantId(order.getRestaurantId().id())
+                .price(order.getPrice().amount())
                 .status(order.getStatus())
                 .creationDate(order.getCreationDate())
+                .failureMessages(order.getFailureMessages() == null ? null :
+                        String.join(OrderEntity.FAILURE_MESSAGE_DELIMITER, order.getFailureMessages()))
+                .text(order.getText())
                 .build();
     }
 }

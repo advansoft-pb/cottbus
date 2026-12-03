@@ -3,26 +3,28 @@ package pl.advansoft.cottbus.order.domain.core;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
-import pl.advansoft.cottbus.common.domain.OrderId;
-import pl.advansoft.cottbus.common.domain.OrderStatus;
+import pl.advansoft.cottbus.common.domain.*;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.UUID;
-
-import static java.time.Instant.now;
 
 @AllArgsConstructor
 @Builder
 @Getter
 public class Order {
     private OrderId id;
-    private String text;
+    private CustomerId customerId;
+    private RestaurantId restaurantId;
+    private Money price;
     private OrderStatus status;
     private Instant creationDate;
+    private List<String> failureMessages;
+    private String text;
 
     public void initialize() {
         id = new OrderId(UUID.randomUUID());
         status = OrderStatus.PENDING;
-        creationDate = now();
+        creationDate = Instant.now();
     }
 }

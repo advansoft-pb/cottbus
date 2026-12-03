@@ -2,6 +2,14 @@ package pl.advansoft.cottbus.order.bl.command.dto;
 
 import lombok.Builder;
 
+import java.math.BigDecimal;
+import java.util.UUID;
+
 @Builder
-public record CreateOrderCommand(String text) {
+public record CreateOrderCommand(
+        UUID customerId,
+        UUID restaurantId,
+        BigDecimal price,
+        String text
+) {
 }
