@@ -12,6 +12,7 @@ public class OrderQueryRestMapper {
                 .builder()
                 .id(orderProjection.id())
                 .text(orderProjection.text())
+                .status(orderProjection.status())
                 .build();
     }
 }

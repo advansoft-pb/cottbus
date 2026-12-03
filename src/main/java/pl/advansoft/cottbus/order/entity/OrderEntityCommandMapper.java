@@ -11,6 +11,8 @@ public class OrderEntityCommandMapper {
                 .builder()
                 .id(order.getId().id())
                 .text(order.getText())
+                .status(order.getStatus())
+                .creationDate(order.getCreationDate())
                 .build();
     }
 }

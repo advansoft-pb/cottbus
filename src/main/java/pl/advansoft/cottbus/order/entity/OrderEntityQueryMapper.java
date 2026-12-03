@@ -10,6 +10,8 @@ public class OrderEntityQueryMapper {
                 .builder()
                 .id(orderEntity.getId())
                 .text(orderEntity.getText())
+                .status(orderEntity.getStatus())
+                .creationDate(orderEntity.getCreationDate())
                 .build();
     }
 }

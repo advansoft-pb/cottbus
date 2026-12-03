@@ -7,7 +7,9 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import pl.advansoft.cottbus.common.domain.OrderStatus;
 
+import java.time.Instant;
 import java.util.UUID;
 
 @Entity
@@ -20,4 +22,6 @@ public class OrderEntity {
     @Id
     private UUID id;
     private String text;
+    private OrderStatus status;
+    private Instant creationDate;
 }
