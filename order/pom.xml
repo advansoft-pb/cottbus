@@ -13,7 +13,7 @@
     </parent>
 
     <groupId>pl.advansoft</groupId>
-    <artifactId>cottbus</artifactId>
+    <artifactId>cottbus-order</artifactId>
     <version>1.0.0</version>
 
     <properties>
