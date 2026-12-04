@@ -2,7 +2,7 @@ spring:
   application:
     name: cottbus-order
   datasource:
-    url: jdbc:postgresql://localhost:5432/postgres
+    url: jdbc:postgresql://localhost:5452/postgres
     username: postgres
     password: postgres
   jpa:
