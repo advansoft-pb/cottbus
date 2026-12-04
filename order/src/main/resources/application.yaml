@@ -1,6 +1,6 @@
 spring:
   application:
-    name: cottbus
+    name: cottbus-order
   datasource:
     url: jdbc:postgresql://localhost:5432/postgres
     username: postgres

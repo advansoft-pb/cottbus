@@ -1,11 +1,10 @@
-package pl.advansoft.cottbus.order;
+package pl.advansoft.cottbus.restaurant;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class CottbusApplicationTests {
-
+class CottbusRestaurantApplicationTest {
     @Test
     void contextLoads() {
     }

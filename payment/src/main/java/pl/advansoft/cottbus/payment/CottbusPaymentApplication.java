@@ -1,12 +1,12 @@
-package pl.advansoft.cottbus.order;
+package pl.advansoft.cottbus.payment;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class CottbusApplication {
+public class CottbusPaymentApplication {
 
     public static void main(final String... args) {
-        SpringApplication.run(CottbusApplication.class, args);
+        SpringApplication.run(CottbusPaymentApplication.class, args);
     }
 }
