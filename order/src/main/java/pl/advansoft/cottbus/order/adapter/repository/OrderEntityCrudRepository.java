@@ -7,6 +7,6 @@ import pl.advansoft.cottbus.order.entity.OrderEntity;
 import java.util.UUID;
 
 @Repository
-interface OrderCrudRepository extends CrudRepository<OrderEntity, UUID> {
+interface OrderEntityCrudRepository extends CrudRepository<OrderEntity, UUID> {
 }
 

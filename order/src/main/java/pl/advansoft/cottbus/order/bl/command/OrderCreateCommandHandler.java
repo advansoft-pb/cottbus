@@ -4,7 +4,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 import pl.advansoft.cottbus.common.domain.OrderId;
-import pl.advansoft.cottbus.order.adapter.repository.OrderRepository;
+import pl.advansoft.cottbus.order.adapter.repository.OrderEntityRepository;
 import pl.advansoft.cottbus.order.bl.command.dto.CreateOrderCommand;
 import pl.advansoft.cottbus.order.domain.core.Order;
 
@@ -13,12 +13,12 @@ import pl.advansoft.cottbus.order.domain.core.Order;
 public class OrderCreateCommandHandler {
 
     private final OrderCommandMapper orderCommandMapper;
-    private final OrderRepository orderRepository;
+    private final OrderEntityRepository orderEntityRepository;
 
     public OrderCreateCommandHandler(OrderCommandMapper orderCommandMapper,
-                                     OrderRepository orderRepository) {
+                                     OrderEntityRepository orderEntityRepository) {
         this.orderCommandMapper = orderCommandMapper;
-        this.orderRepository = orderRepository;
+        this.orderEntityRepository = orderEntityRepository;
     }
 
     @Transactional
@@ -27,7 +27,7 @@ public class OrderCreateCommandHandler {
         order.initialize();
         OrderId orderId = order.getId();
 
-        orderRepository.save(order);
+        orderEntityRepository.save(order);
 
         log.info("Order created id: {}", orderId.id());
 

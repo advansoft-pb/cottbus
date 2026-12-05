@@ -10,28 +10,28 @@ import pl.advansoft.cottbus.order.entity.OrderEntityQueryMapper;
 import java.util.UUID;
 
 @Repository
-public class OrderRepository {
+public class OrderEntityRepository {
 
-    private final OrderCrudRepository orderCrudRepository;
+    private final OrderEntityCrudRepository orderEntityCrudRepository;
     private final OrderEntityCommandMapper orderEntityCommandMapper;
     private final OrderEntityQueryMapper orderEntityQueryMapper;
 
-    OrderRepository(OrderCrudRepository orderCrudRepository,
-                    OrderEntityCommandMapper orderEntityCommandMapper,
-                    OrderEntityQueryMapper orderEntityQueryMapper) {
-        this.orderCrudRepository = orderCrudRepository;
+    OrderEntityRepository(OrderEntityCrudRepository orderEntityCrudRepository,
+                          OrderEntityCommandMapper orderEntityCommandMapper,
+                          OrderEntityQueryMapper orderEntityQueryMapper) {
+        this.orderEntityCrudRepository = orderEntityCrudRepository;
         this.orderEntityCommandMapper = orderEntityCommandMapper;
         this.orderEntityQueryMapper = orderEntityQueryMapper;
     }
 
     public OrderProjection getOrderProjection(UUID orderId) {
-        return orderCrudRepository.findById(orderId)
+        return orderEntityCrudRepository.findById(orderId)
                 .map(orderEntityQueryMapper::orderEntityToOrderProjection)
                 .orElse(OrderProjection.builder().build());
     }
 
     public void save(Order order) {
         OrderEntity orderEntity = orderEntityCommandMapper.orderToOrderEntity(order);
-        orderCrudRepository.save(orderEntity);
+        orderEntityCrudRepository.save(orderEntity);
     }
 }
