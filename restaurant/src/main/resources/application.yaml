@@ -1,3 +1,14 @@
 spring:
   application:
     name: cottbus-restaurant
+  datasource:
+    url: jdbc:postgresql://localhost:5472/postgres
+    username: postgres
+    password: postgres
+  jpa:
+    show-sql: true
+    open-in-view: true
+  sql:
+    init:
+      mode: always
+      platform: postgres
