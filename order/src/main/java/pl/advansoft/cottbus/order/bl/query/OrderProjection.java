@@ -17,6 +17,7 @@ public record OrderProjection(
         OrderStatus status,
         Instant creationDate,
         List<String> failureMessages,
-        OrderAddressProjection deliveryAddress
+        OrderAddressProjection deliveryAddress,
+        List<BasketItemProjection> basket
 ) {
 }
