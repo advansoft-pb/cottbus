@@ -9,6 +9,7 @@ import pl.advansoft.cottbus.common.domain.OrderStatus;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.Set;
 import java.util.UUID;
 
 @Entity
@@ -44,7 +45,14 @@ public class OrderEntity {
     @OneToOne(mappedBy = "order", cascade = CascadeType.ALL)
     private OrderAddressEntity deliveryAddress;
 
+    @OneToMany(mappedBy = "order", fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    private Set<OrderBasket> basket;
+
     void setThisToOrderAddressEntity() {
         deliveryAddress.setOrder(this);
+    }
+
+    void setThisToOrderBaskets() {
+        basket.forEach(b -> b.setOrder(this));
     }
 }
