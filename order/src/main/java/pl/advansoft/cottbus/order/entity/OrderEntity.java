@@ -1,9 +1,6 @@
 package pl.advansoft.cottbus.order.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -43,4 +40,11 @@ public class OrderEntity {
     private Instant creationDate;
 
     private String failureMessages;
+
+    @OneToOne(mappedBy = "order", cascade = CascadeType.ALL)
+    private OrderAddressEntity deliveryAddress;
+
+    void setThisToOrderAddressEntity() {
+        deliveryAddress.setOrder(this);
+    }
 }

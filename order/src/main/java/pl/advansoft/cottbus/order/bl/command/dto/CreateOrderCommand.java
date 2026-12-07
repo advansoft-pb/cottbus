@@ -9,6 +9,7 @@ import java.util.UUID;
 public record CreateOrderCommand(
         UUID customerId,
         UUID restaurantId,
-        BigDecimal price
+        BigDecimal price,
+        OrderAddressDto address
 ) {
 }

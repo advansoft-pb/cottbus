@@ -14,6 +14,16 @@ public record GetOrderDetailsResponse(
         UUID restaurantId,
         BigDecimal price,
         OrderStatus status,
-        List<String> failureMessages
+        List<String> failureMessages,
+        OrderAddressDto address
 ) {
+    @Builder
+    public record OrderAddressDto(
+            UUID id,
+            String street,
+            String postalCode,
+            String city,
+            String houseNo
+    ) {
+    }
 }

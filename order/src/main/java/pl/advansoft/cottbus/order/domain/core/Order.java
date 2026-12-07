@@ -20,6 +20,7 @@ public class Order {
     private OrderStatus status;
     private Instant creationDate;
     private List<String> failureMessages;
+    private OrderAddress deliveryAddress;
 
     public void initialize() {
         id = new OrderId(UUID.randomUUID());
