@@ -15,7 +15,8 @@ public record GetOrderDetailsResponse(
         BigDecimal price,
         OrderStatus status,
         List<String> failureMessages,
-        OrderAddressDto address
+        OrderAddressDto address,
+        List<BasketItemDto> items
 ) {
     @Builder
     public record OrderAddressDto(
@@ -24,6 +25,16 @@ public record GetOrderDetailsResponse(
             String postalCode,
             String city,
             String houseNo
+    ) {
+    }
+
+    @Builder
+    public record BasketItemDto(
+            Integer itemNumber,
+            UUID productId,
+            Integer quantity,
+            BigDecimal price,
+            BigDecimal totalPrice
     ) {
     }
 }
