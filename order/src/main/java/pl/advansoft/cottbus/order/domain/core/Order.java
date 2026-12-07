@@ -21,6 +21,7 @@ public class Order {
     private Instant creationDate;
     private List<String> failureMessages;
     private OrderAddress deliveryAddress;
+    private List<BasketItem> basket;
 
     public void initialize() {
         id = new OrderId(UUID.randomUUID());
