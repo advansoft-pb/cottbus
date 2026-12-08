@@ -21,4 +21,9 @@ public class BasketItem {
     private Quantity quantity;
 
     private Money totalPrice;
+
+    void initializeBasketItem(OrderId orderId, Integer itemNumber) {
+        this.orderId = orderId;
+        this.itemNumber = itemNumber;
+    }
 }

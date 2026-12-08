@@ -27,5 +27,13 @@ public class Order {
         id = new OrderId(UUID.randomUUID());
         status = OrderStatus.PENDING;
         creationDate = Instant.now();
+        initializeBasketItems();
+    }
+
+    private void initializeBasketItems() {
+        int itemNumber = 1;
+        for (BasketItem item : basket) {
+            item.initializeBasketItem(id, itemNumber++);
+        }
     }
 }
