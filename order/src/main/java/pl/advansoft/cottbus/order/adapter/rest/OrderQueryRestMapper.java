@@ -2,8 +2,11 @@ package pl.advansoft.cottbus.order.adapter.rest;
 
 import org.springframework.stereotype.Component;
 import pl.advansoft.cottbus.order.adapter.rest.dto.GetOrderDetailsResponse;
+import pl.advansoft.cottbus.order.bl.query.BasketItemProjection;
 import pl.advansoft.cottbus.order.bl.query.OrderAddressProjection;
 import pl.advansoft.cottbus.order.bl.query.OrderProjection;
+
+import java.util.List;
 
 @Component
 public class OrderQueryRestMapper {
@@ -18,6 +21,7 @@ public class OrderQueryRestMapper {
                 .status(orderProjection.status())
                 .failureMessages(orderProjection.failureMessages())
                 .address(addressToOrderAddressDto(orderProjection.deliveryAddress()))
+                .items(basketItemToBasketItemDto(orderProjection.basket()))
                 .build();
     }
 
@@ -30,5 +34,20 @@ public class OrderQueryRestMapper {
                 .city(orderAddressProjection.city())
                 .houseNo(orderAddressProjection.houseNo())
                 .build();
+    }
+
+    private List<GetOrderDetailsResponse.BasketItemDto> basketItemToBasketItemDto(List<BasketItemProjection> basket) {
+        return basket
+                .stream()
+                .map(item -> GetOrderDetailsResponse.BasketItemDto
+                        .builder()
+                        .itemNumber(item.itemNumber())
+                        .productId(item.productId())
+                        .quantity(item.quantity())
+                        .price(item.price())
+                        .totalPrice(item.totalPrice())
+                        .build()
+                )
+                .toList();
     }
 }
