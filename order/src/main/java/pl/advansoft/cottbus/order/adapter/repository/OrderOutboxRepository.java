@@ -1,24 +1,24 @@
 package pl.advansoft.cottbus.order.adapter.repository;
 
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
-import pl.advansoft.cottbus.order.bl.outbox.dto.OrderCreatedOutboxMessage;
+import pl.advansoft.cottbus.order.bl.outbox.OrderOutboxMessage;
 import pl.advansoft.cottbus.order.entity.outbox.OrderOutbox;
-
-import java.util.UUID;
+import pl.advansoft.cottbus.order.entity.outbox.OrderOutboxEntityMapper;
 
 @Repository
 public class OrderOutboxRepository {
+
+    private final OrderOutboxEntityMapper orderOutboxEntityMapper;
     private final OrderOutboxJpaRepository orderOutboxJpaRepository;
 
-    public OrderOutboxRepository(OrderOutboxJpaRepository orderOutboxJpaRepository) {
+    public OrderOutboxRepository(OrderOutboxEntityMapper orderOutboxEntityMapper,
+                                 OrderOutboxJpaRepository orderOutboxJpaRepository) {
+        this.orderOutboxEntityMapper = orderOutboxEntityMapper;
         this.orderOutboxJpaRepository = orderOutboxJpaRepository;
     }
 
-    public void save(OrderCreatedOutboxMessage msq) {
+    public void save(OrderOutboxMessage outboxMessage) {
+        OrderOutbox entity = orderOutboxEntityMapper.orderOutboxMessageToOrderOutboxEntity(outboxMessage);
+        orderOutboxJpaRepository.save(entity);
     }
-}
-
-@Repository
-interface OrderOutboxJpaRepository extends JpaRepository<OrderOutbox, UUID> {
 }
