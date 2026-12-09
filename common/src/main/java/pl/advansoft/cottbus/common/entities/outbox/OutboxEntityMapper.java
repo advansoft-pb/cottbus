@@ -1,11 +1,10 @@
 package pl.advansoft.cottbus.common.entities.outbox;
 
 import pl.advansoft.cottbus.common.bl.outbox.model.AbstractOutboxMessage;
-import pl.advansoft.cottbus.common.bl.outbox.model.OutboxPayload;
 
 public class OutboxEntityMapper<E extends OutboxEntity> {
 
-    public <P extends OutboxPayload, G extends AbstractOutboxMessage> G outboxEntityToOutboxMessage(E outboxEntity, Class<G> outboxMessageClass) {
+    public <G extends AbstractOutboxMessage> G outboxEntityToOutboxMessage(E outboxEntity, Class<G> outboxMessageClass) {
         G outboxMessage = null;
         try {
             outboxMessage = outboxMessageClass.getDeclaredConstructor().newInstance();

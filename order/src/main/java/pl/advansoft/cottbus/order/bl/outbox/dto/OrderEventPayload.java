@@ -2,7 +2,6 @@ package pl.advansoft.cottbus.order.bl.outbox.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Builder;
-import pl.advansoft.cottbus.common.bl.outbox.model.OutboxPayload;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -19,5 +18,5 @@ public record OrderEventPayload(
         @JsonProperty OrderAddressPayload deliveryAddress,
         @JsonProperty Instant creationDate,
         @JsonProperty String failureMessages
-) implements OutboxPayload {
+) {
 }
