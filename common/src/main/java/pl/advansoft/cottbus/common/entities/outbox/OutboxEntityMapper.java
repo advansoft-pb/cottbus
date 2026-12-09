@@ -21,7 +21,7 @@ public class OutboxEntityMapper<E extends OutboxEntity> {
         outboxMessage.setAggregateName(outboxEntity.getAggregateName());
         outboxMessage.setOutboxStatus(outboxEntity.getOutboxStatus());
         outboxMessage.setVersion(outboxEntity.getVersion());
-        outboxMessage.setPayload((OutboxPayload) outboxEntity.getPayload());
+        outboxMessage.setPayload(outboxEntity.getPayload());
         return outboxMessage;
     }
 

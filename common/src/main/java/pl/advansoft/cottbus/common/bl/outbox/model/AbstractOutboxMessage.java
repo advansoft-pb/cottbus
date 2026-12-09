@@ -18,6 +18,6 @@ public class AbstractOutboxMessage {
     private String aggregateName;
     private UUID sagaId;
     private OutboxStatus outboxStatus;
-    private OutboxPayload payload;
+    private Object payload;
     private int version;
 }
