@@ -13,5 +13,10 @@ spring:
       mode: always
       platform: postgres
 cottbus-order:
+  order-created-events-topic-name: order-created-events
+  order-paid-events-topic-name: order-paid-events
+  payment-status-events-topic-name: payment-status-events
+  order-cancelling-events-topic-name: order-cancelling-events
+  restaurant-approval-events-topic-name: restaurant-approval-events
   outbox-scheduler-initial-delay: 60000
   outbox-scheduler-fixed-rate: 15000
