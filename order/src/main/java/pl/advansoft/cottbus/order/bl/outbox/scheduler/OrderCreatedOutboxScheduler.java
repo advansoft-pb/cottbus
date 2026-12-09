@@ -6,6 +6,7 @@ import org.springframework.transaction.annotation.Transactional;
 import pl.advansoft.cottbus.common.bl.outbox.model.OutboxStatus;
 import pl.advansoft.cottbus.common.bl.outbox.scheduler.OutboxScheduler;
 import pl.advansoft.cottbus.common.bl.saga.SagaStatus;
+import pl.advansoft.cottbus.order.adapter.message.publisher.OrderCreatedEventPublisher;
 import pl.advansoft.cottbus.order.adapter.repository.OrderOutboxRepository;
 import pl.advansoft.cottbus.order.bl.outbox.dto.OrderCreatedOutboxMessage;
 
@@ -14,9 +15,12 @@ import java.util.List;
 @Component
 public class OrderCreatedOutboxScheduler implements OutboxScheduler {
 
+    private final OrderCreatedEventPublisher orderCreatedEventPublisher;
     private final OrderOutboxRepository orderOutboxRepository;
 
-    public OrderCreatedOutboxScheduler(OrderOutboxRepository orderOutboxRepository) {
+    public OrderCreatedOutboxScheduler(OrderCreatedEventPublisher orderCreatedEventPublisher,
+                                       OrderOutboxRepository orderOutboxRepository) {
+        this.orderCreatedEventPublisher = orderCreatedEventPublisher;
         this.orderOutboxRepository = orderOutboxRepository;
     }
 
@@ -30,7 +34,9 @@ public class OrderCreatedOutboxScheduler implements OutboxScheduler {
                         OutboxStatus.STARTED, SagaStatus.STARTED);
 
         if (!orderCreatedOutboxMessages.isEmpty()) {
-            orderCreatedOutboxMessages.forEach(System.out::println);
+            orderCreatedOutboxMessages.forEach(outboxMessage ->
+                    orderCreatedEventPublisher.publish(outboxMessage, orderOutboxRepository::save)
+            );
         }
     }
 }
