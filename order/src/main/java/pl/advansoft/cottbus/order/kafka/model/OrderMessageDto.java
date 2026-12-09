@@ -4,7 +4,7 @@ import lombok.Builder;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
-import java.time.Instant;
+import java.sql.Timestamp;
 import java.util.List;
 
 @Builder
@@ -16,7 +16,7 @@ public record OrderMessageDto(
         List<BasketItemMessageDto> basket,
         OrderAddressMessageDto deliveryAddress,
         String status,
-        Instant creationDate,
+        Timestamp creationDate,
         String failureMessages
 ) implements Serializable {
 }

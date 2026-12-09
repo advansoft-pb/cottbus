@@ -2,10 +2,15 @@ package pl.advansoft.cottbus.order.entity.outbox;
 
 import org.springframework.stereotype.Component;
 import pl.advansoft.cottbus.common.entities.outbox.OutboxEntityMapper;
+import pl.advansoft.cottbus.common.entities.outbox.OutboxPayloadHelper;
 import pl.advansoft.cottbus.order.bl.outbox.OrderOutboxMessage;
 
 @Component
 public class OrderOutboxEntityMapper extends OutboxEntityMapper<OrderOutbox> {
+
+    public OrderOutboxEntityMapper(OutboxPayloadHelper outboxPayloadHelper) {
+        super(outboxPayloadHelper);
+    }
 
     public <G extends OrderOutboxMessage> G orderOutboxEntityToOrderOutboxMessage(OrderOutbox outboxEntity, Class<G> outboxMessageClass) {
         G outboxMessage = super.outboxEntityToOutboxMessage(outboxEntity, outboxMessageClass);

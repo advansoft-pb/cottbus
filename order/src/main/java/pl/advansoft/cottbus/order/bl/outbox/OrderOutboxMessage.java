@@ -5,11 +5,11 @@ import lombok.Setter;
 import pl.advansoft.cottbus.common.bl.outbox.model.AbstractOutboxMessage;
 import pl.advansoft.cottbus.common.bl.saga.SagaStatus;
 
-import java.time.Instant;
+import java.sql.Timestamp;
 
 @Setter
 @Getter
 public class OrderOutboxMessage extends AbstractOutboxMessage {
     private SagaStatus sagaStatus;
-    private Instant processedDate;
+    private Timestamp processedDate;
 }

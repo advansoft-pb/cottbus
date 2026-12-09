@@ -5,7 +5,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.io.Serializable;
-import java.time.Instant;
+import java.sql.Timestamp;
 
 import static java.util.UUID.randomUUID;
 
@@ -18,7 +18,7 @@ public class MessageKafkaDto<T extends Serializable> implements TypeDto, Seriali
 
     private final String messageId = randomUUID().toString();
 
-    private Instant createdAt;
+    private Timestamp createdAt;
 
     private String type;
 
@@ -26,7 +26,7 @@ public class MessageKafkaDto<T extends Serializable> implements TypeDto, Seriali
 
     private String sagaId;
 
-    protected MessageKafkaDto(String dataId, Instant createdAt, T data, String sageId) {
+    protected MessageKafkaDto(String dataId, Timestamp createdAt, T data, String sageId) {
         this.dataId = dataId;
         setCreatedAt(createdAt);
         this.data = data;
@@ -34,8 +34,8 @@ public class MessageKafkaDto<T extends Serializable> implements TypeDto, Seriali
         this.type = this.getClass().getName();
     }
 
-    public Instant getCreatedAt() {
-        return Instant.now();
+    public Timestamp getCreatedAt() {
+        return new Timestamp(System.currentTimeMillis());
     }
 
     @Override
@@ -43,9 +43,9 @@ public class MessageKafkaDto<T extends Serializable> implements TypeDto, Seriali
         return type;
     }
 
-    private void setCreatedAt(Instant createdAt) {
+    private void setCreatedAt(Timestamp createdAt) {
         if (createdAt == null) {
-            createdAt = Instant.now();
+            createdAt = new Timestamp(System.currentTimeMillis());
         }
         this.createdAt = createdAt;
     }

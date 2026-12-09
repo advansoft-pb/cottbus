@@ -1,5 +1,6 @@
 package pl.advansoft.cottbus.common.entities.outbox;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -9,7 +10,7 @@ import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 import pl.advansoft.cottbus.common.bl.outbox.model.OutboxStatus;
 
-import java.time.Instant;
+import java.sql.Timestamp;
 import java.util.UUID;
 
 @NoArgsConstructor
@@ -26,9 +27,9 @@ public class OutboxEntity {
     private UUID sagaId;
 
     @Column(nullable = false)
-    private Instant createdDate;
+    private Timestamp createdDate;
 
-    private Instant sendDate;
+    private Timestamp sendDate;
 
     @Column(nullable = false)
     private UUID aggregateId;
@@ -44,7 +45,7 @@ public class OutboxEntity {
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(nullable = false, columnDefinition = "jsonb")
-    private Object payload;
+    private JsonNode payload;
 
     @Column(nullable = false)
     private String payloadType;

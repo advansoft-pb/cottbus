@@ -7,32 +7,26 @@ import pl.advansoft.cottbus.order.kafka.model.OrderAddressMessageDto;
 import pl.advansoft.cottbus.order.kafka.model.OrderMessageDto;
 import pl.advansoft.cottbus.order.kafka.model.event.OrderCreatedEventDtoKafka;
 
-import java.math.BigDecimal;
-import java.time.Instant;
-import java.util.HashMap;
 import java.util.List;
 
 @Component
 public class OutputMessagingKafkaDataMapper {
 
     public OrderCreatedEventDtoKafka orderCreatedOutboxMessageToOrderCreatedEventDtoKafka(OrderCreatedOutboxMessage outboxMessage) {
+        OrderEventPayload messagePayload = (OrderEventPayload) outboxMessage.getPayload();
 
-        Object payload = outboxMessage.getPayload();
-        OrderMessageDto orderMessageDto = null;
+        OrderMessageDto orderMessageDto = OrderMessageDto
+                .builder()
+                .orderId(messagePayload.orderId())
+                .customerId(messagePayload.customerId())
+                .restaurantId(messagePayload.restaurantId())
+                .price(messagePayload.price())
+                .status(messagePayload.status())
+                .creationDate(messagePayload.creationDate())
+                .deliveryAddress(orderAddressPayloadToOrderAddressDto(messagePayload.deliveryAddress()))
+                .basket(basketItemPayloadToBasketItemDto(messagePayload.basket()))
+                .build();
 
-        if (payload instanceof HashMap<?, ?> messagePayload) {
-
-            orderMessageDto = OrderMessageDto.builder()
-                    .orderId((String) messagePayload.get("orderId"))
-                    .customerId((String) messagePayload.get("customerId"))
-                    .restaurantId((String) messagePayload.get("restaurantId"))
-//                  .price((Double) messagePayload.get("price"))
-                    .status((String) messagePayload.get("status"))
-//                  .creationDate((Double) messagePayload.get("creationDate"))
-//                  .deliveryAddress(orderAddressPayloadToOrderAddressDto((OrderAddressPayload) messagePayload.get("deliveryAddress")))
-//                  .basket(basketItemPayloadToBasketItemDto((List<BasketItemPayload>) messagePayload.get("basket")))
-                    .build();
-        }
         return new OrderCreatedEventDtoKafka(orderMessageDto, orderMessageDto.orderId(), outboxMessage.getCreatedDate(), outboxMessage.getSagaId().toString());
     }
 

@@ -5,7 +5,7 @@ import lombok.Builder;
 import lombok.Getter;
 import pl.advansoft.cottbus.common.domain.*;
 
-import java.time.Instant;
+import java.sql.Timestamp;
 import java.util.List;
 import java.util.UUID;
 
@@ -18,7 +18,7 @@ public class Order {
     private RestaurantId restaurantId;
     private Money price;
     private OrderStatus status;
-    private Instant creationDate;
+    private Timestamp creationDate;
     private List<String> failureMessages;
     private OrderAddress deliveryAddress;
     private List<BasketItem> basket;
@@ -26,7 +26,7 @@ public class Order {
     public void initialize() {
         id = new OrderId(UUID.randomUUID());
         status = OrderStatus.PENDING;
-        creationDate = Instant.now();
+        creationDate = new Timestamp(System.currentTimeMillis());
         initializeBasketItems();
     }
 

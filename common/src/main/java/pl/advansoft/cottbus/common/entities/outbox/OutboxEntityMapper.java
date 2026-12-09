@@ -1,13 +1,22 @@
 package pl.advansoft.cottbus.common.entities.outbox;
 
 import pl.advansoft.cottbus.common.bl.outbox.model.AbstractOutboxMessage;
+import pl.advansoft.cottbus.common.bl.outbox.model.OutboxPayload;
 
 public class OutboxEntityMapper<E extends OutboxEntity> {
 
-    public <G extends AbstractOutboxMessage> G outboxEntityToOutboxMessage(E outboxEntity, Class<G> outboxMessageClass) {
+    private final OutboxPayloadHelper outboxPayloadHelper;
+
+    public OutboxEntityMapper(OutboxPayloadHelper outboxPayloadHelper) {
+        this.outboxPayloadHelper = outboxPayloadHelper;
+    }
+
+    public <P extends OutboxPayload, G extends AbstractOutboxMessage> G outboxEntityToOutboxMessage(E outboxEntity, Class<G> outboxMessageClass) {
         G outboxMessage = null;
+        Class<P> payloadClass = null;
         try {
             outboxMessage = outboxMessageClass.getDeclaredConstructor().newInstance();
+            payloadClass = (Class<P>) Class.forName(outboxEntity.getPayloadType());
         } catch (Exception e) {
             throw new RuntimeException("Could not map " + outboxEntity.getClass().getName() + "  to " + outboxMessageClass.getName(), e);
         }
@@ -20,7 +29,7 @@ public class OutboxEntityMapper<E extends OutboxEntity> {
         outboxMessage.setAggregateName(outboxEntity.getAggregateName());
         outboxMessage.setOutboxStatus(outboxEntity.getOutboxStatus());
         outboxMessage.setVersion(outboxEntity.getVersion());
-        outboxMessage.setPayload(outboxEntity.getPayload());
+        outboxMessage.setPayload(outboxPayloadHelper.getMessagePayloadFromJsonNode(outboxEntity.getPayload(), payloadClass));
         return outboxMessage;
     }
 
@@ -40,7 +49,7 @@ public class OutboxEntityMapper<E extends OutboxEntity> {
         entity.setAggregateId(outboxMessage.getAggregateId());
         entity.setAggregateName(outboxMessage.getAggregateName());
         entity.setOutboxStatus(outboxMessage.getOutboxStatus());
-        entity.setPayload(outboxMessage.getPayload());
+        entity.setPayload(outboxPayloadHelper.convertMessagePayloadToJsonNode(outboxMessage.getPayload()));
         entity.setPayloadType(outboxMessage.getPayload().getClass().getName());
         entity.setVersion(outboxMessage.getVersion());
 

@@ -2,7 +2,7 @@ package pl.advansoft.cottbus.common.bl.outbox.model;
 
 import lombok.*;
 
-import java.time.Instant;
+import java.sql.Timestamp;
 import java.util.UUID;
 
 @AllArgsConstructor
@@ -10,14 +10,14 @@ import java.util.UUID;
 @Setter
 @Getter
 @Builder
-public class AbstractOutboxMessage {
+public class AbstractOutboxMessage<P extends OutboxPayload> {
     private UUID id;
-    private Instant createdDate;
-    private Instant sendDate;
+    private Timestamp createdDate;
+    private Timestamp sendDate;
     private UUID aggregateId;
     private String aggregateName;
     private UUID sagaId;
     private OutboxStatus outboxStatus;
-    private Object payload;
+    private P payload;
     private int version;
 }

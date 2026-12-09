@@ -4,7 +4,7 @@ import lombok.Builder;
 import pl.advansoft.cottbus.common.domain.OrderStatus;
 
 import java.math.BigDecimal;
-import java.time.Instant;
+import java.sql.Timestamp;
 import java.util.List;
 import java.util.UUID;
 
@@ -15,7 +15,7 @@ public record OrderProjection(
         UUID restaurantId,
         BigDecimal price,
         OrderStatus status,
-        Instant creationDate,
+        Timestamp creationDate,
         List<String> failureMessages,
         OrderAddressProjection deliveryAddress,
         List<BasketItemProjection> basket

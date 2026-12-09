@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 import pl.advansoft.cottbus.common.domain.OrderStatus;
 
 import java.math.BigDecimal;
-import java.time.Instant;
+import java.sql.Timestamp;
 import java.util.Set;
 import java.util.UUID;
 
@@ -38,7 +38,7 @@ public class OrderEntity {
     private OrderStatus status;
 
     @Column(nullable = false)
-    private Instant creationDate;
+    private Timestamp creationDate;
 
     private String failureMessages;
 

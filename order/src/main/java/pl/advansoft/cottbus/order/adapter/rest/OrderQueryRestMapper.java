@@ -6,6 +6,7 @@ import pl.advansoft.cottbus.order.bl.query.BasketItemProjection;
 import pl.advansoft.cottbus.order.bl.query.OrderAddressProjection;
 import pl.advansoft.cottbus.order.bl.query.OrderProjection;
 
+import java.util.Collections;
 import java.util.List;
 
 @Component
@@ -26,6 +27,11 @@ public class OrderQueryRestMapper {
     }
 
     private GetOrderDetailsResponse.OrderAddressDto addressToOrderAddressDto(OrderAddressProjection orderAddressProjection) {
+
+        if (orderAddressProjection == null) {
+            return GetOrderDetailsResponse.OrderAddressDto.builder().build();
+        }
+
         return GetOrderDetailsResponse.OrderAddressDto
                 .builder()
                 .id(orderAddressProjection.id())
@@ -37,6 +43,11 @@ public class OrderQueryRestMapper {
     }
 
     private List<GetOrderDetailsResponse.BasketItemDto> basketItemToBasketItemDto(List<BasketItemProjection> basket) {
+
+        if (basket == null) {
+            return Collections.emptyList();
+        }
+
         return basket
                 .stream()
                 .map(item -> GetOrderDetailsResponse.BasketItemDto
