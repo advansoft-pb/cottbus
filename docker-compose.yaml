@@ -1,4 +1,10 @@
 services:
+  cottbus-kafka:
+    container_name: kafka-order
+    image: apache/kafka:latest
+    restart: always
+    ports:
+      - "9092:9092"
   cottbus-order-database:
     container_name: postgres-order
     image: postgres:14.1-alpine
